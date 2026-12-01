@@ -1,7 +1,31 @@
 
 import { FaShoppingCart } from "react-icons/fa";
+import { useDispatch } from "react-redux";
+import { addToCart } from "../../redux/features/cart/cartThunks";
+import { toast } from "react-toastify";
 
 function ProductCard({ product, onViewDetails }) {
+  const dispatch = useDispatch();
+
+  const handleAddToCart = async () => {
+    try {
+      await dispatch(
+        addToCart({
+          productId: product.productId,
+          quantity: 1,
+        })
+      ).unwrap();
+
+      toast.success("Product added to cart!");
+    } catch (error) {
+      toast.error(
+        typeof error === "string"
+          ? error
+          : "Failed to add product to cart."
+      );
+    }
+  };
+
   return (
     <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition-shadow duration-200 hover:shadow-md">
 
@@ -30,11 +54,11 @@ function ProductCard({ product, onViewDetails }) {
           {product.specialPrice != null ? (
             <>
               <span className="text-xl font-bold text-slate-900">
-                ${product.specialPrice}
+                ₹{product.specialPrice}
               </span>
 
               <span className="text-sm text-slate-400 line-through">
-                ${product.price}
+                ₹{product.price}
               </span>
 
               <span className="rounded bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700">
@@ -43,7 +67,7 @@ function ProductCard({ product, onViewDetails }) {
             </>
           ) : (
             <span className="text-xl font-bold text-slate-900">
-              ${product.price}
+              ₹{product.price}
             </span>
           )}
 
@@ -60,7 +84,7 @@ function ProductCard({ product, onViewDetails }) {
         {/* Add to Cart / Out of Stock */}
         {product.quantity > 0 ? (
           <button
-            onClick={() => {}}
+            onClick={handleAddToCart}
             className="flex w-full items-center justify-center gap-2 rounded-md bg-slate-900 px-4 py-2.5 font-medium text-white transition-colors hover:bg-slate-700"
           >
             <FaShoppingCart />
