@@ -6,12 +6,13 @@ import {
     Mail,
     Phone,
     MapPin,
-    // Facebook,
-    // Instagram,
-    // Twitter
 } from "lucide-react";
 
 function Footer() {
+
+    const disabledLinkClass =
+        "cursor-not-allowed opacity-50";
+
     return (
         <footer className="border-t border-slate-200 bg-white">
 
@@ -34,23 +35,6 @@ function Footer() {
                             Shop with confidence and enjoy a seamless
                             shopping experience.
                         </p>
-
-                        {/* <div className="mt-5 flex items-center gap-4">
-                            <a href="#" aria-label="Facebook"
-                               className="text-slate-400 transition hover:text-slate-900">
-                                <Facebook size={19} />
-                            </a>
-
-                            <a href="#" aria-label="Instagram"
-                               className="text-slate-400 transition hover:text-slate-900">
-                                <Instagram size={19} />
-                            </a>
-
-                            <a href="#" aria-label="Twitter"
-                               className="text-slate-400 transition hover:text-slate-900">
-                                <Twitter size={19} />
-                            </a>
-                        </div> */}
                     </div>
 
                     {/* Quick Links */}
@@ -65,18 +49,21 @@ function Footer() {
                                     Home
                                 </Link>
                             </li>
+
                             <li>
                                 <Link to="/products" className="transition hover:text-slate-900">
                                     Shop Products
                                 </Link>
                             </li>
+
                             <li>
                                 <Link to="/cart" className="transition hover:text-slate-900">
                                     My Cart
                                 </Link>
                             </li>
+
                             <li>
-                                <Link to="/orders" className="transition hover:text-slate-900">
+                                <Link to="/my-orders" className="transition hover:text-slate-900">
                                     My Orders
                                 </Link>
                             </li>
@@ -95,20 +82,23 @@ function Footer() {
                                     Contact Us
                                 </Link>
                             </li>
+
                             <li>
-                                <Link to="/faq" className="transition hover:text-slate-900">
+                                <span className={disabledLinkClass}>
                                     FAQs
-                                </Link>
+                                </span>
                             </li>
+
                             <li>
-                                <Link to="/shipping-policy" className="transition hover:text-slate-900">
+                                <span className={disabledLinkClass}>
                                     Shipping Policy
-                                </Link>
+                                </span>
                             </li>
+
                             <li>
-                                <Link to="/return-policy" className="transition hover:text-slate-900">
+                                <span className={disabledLinkClass}>
                                     Returns & Refunds
-                                </Link>
+                                </span>
                             </li>
                         </ul>
                     </div>
@@ -150,13 +140,15 @@ function Footer() {
                     </p>
 
                     <div className="flex items-center gap-5 text-xs text-slate-500">
-                        <Link to="/privacy-policy" className="transition hover:text-slate-900">
-                            Privacy Policy
-                        </Link>
 
-                        <Link to="/terms" className="transition hover:text-slate-900">
+                        <span className={disabledLinkClass}>
+                            Privacy Policy
+                        </span>
+
+                        <span className={disabledLinkClass}>
                             Terms & Conditions
-                        </Link>
+                        </span>
+
                     </div>
 
                 </div>
