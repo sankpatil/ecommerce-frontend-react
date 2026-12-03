@@ -23,7 +23,7 @@ import AddressSelection from "./components/checkout/AddressSelection";
 import AddressForm from './components/address/AddressForm';
 import AddressList from "./components/address/AddressList";
 import Address from "./components/address/Address";
-import Checkout from "./components/checkout/checkout";
+import Checkout from "./components/checkout/Checkout";
 import OrderSuccess from "./components/order/OrderSuccess";
 import MyOrders from "./components/order/MyOrders";
 import AdminProtectedRoute from "./components/common/AdminProtectedRoute";
